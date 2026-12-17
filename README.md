@@ -51,6 +51,10 @@ pytest -q && ruff check .
 
 Teste sem WhatsApp: `curl -X POST localhost:8000/chat -H 'Content-Type: application/json' -d '{"mensagem":"oi","sessao":"teste-1234"}'`
 
+## Colocar no ar no Render (gratuito)
+
+O repositório tem um `render.yaml` (Blueprint). No Render: **New > Blueprint**, escolha este repositório e preencha `GROQ_API_KEY`, `DATABASE_URL` e `ADMIN_TOKEN` (e as variáveis do WhatsApp, se for usar o webhook). O plano gratuito dorme após 15 minutos sem acesso e leva cerca de 1 minuto para acordar.
+
 ## Colocar no ar (Cloud Run + Meta)
 
 1. **Cloud Run**: conecte este repositório (Dockerfile), região `southamerica-east1`, acesso público, mín. 0 / máx. 2 instâncias, e as variáveis de `.env.example`.

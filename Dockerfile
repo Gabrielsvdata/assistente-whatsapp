@@ -1,4 +1,4 @@
-# Assistente de WhatsApp (Cloud Run)
+# Assistente de WhatsApp (Cloud Run, Render ou qualquer host de containers)
 FROM python:3.11-slim
 
 WORKDIR /app

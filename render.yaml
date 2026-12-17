@@ -1,0 +1,20 @@
+# Deploy gratuito no Render (Blueprint): New > Blueprint > este repositório.
+# As variáveis com sync: false são pedidas no painel na criação (não ficam no Git).
+services:
+  - type: web
+    name: assistente-portfolio
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: CORS_ALLOW_ORIGINS
+        value: https://gabrielsilvano.pages.dev
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
