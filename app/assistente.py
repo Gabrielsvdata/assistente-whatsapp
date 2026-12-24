@@ -36,6 +36,11 @@ ATALHOS = {
     "contato": ("3", "curriculo", "currículo", "cv", "contato", "linkedin", "github", "email", "e-mail"),
     "humano": ("4", "falar com", "gabriel", "humano", "pessoa", "atendente", "ligar"),
 }
+# Gatilhos que só valem como mensagem inteira: "gabriel" aparece em quase toda pergunta sobre ele
+SO_EXATO = {"gabriel"}
+# Pergunta se ele sabe/usa algo: sempre vai para a IA, que admite quando a informação não existe
+PERGUNTA_SOBRE_CONHECIMENTO = ("sabe ", "conhece", "usa ", "usou", "domina", "experiencia com", "experiencia em",
+                               "trabalhou com", "trabalha com", "nivel", "know", "experience")
 
 
 @dataclass
@@ -62,10 +67,12 @@ def atalho(texto: str) -> str | None:
     for nome, gatilhos in ATALHOS.items():
         if t in gatilhos:
             return nome
+    if any(p in t + " " for p in PERGUNTA_SOBRE_CONHECIMENTO):
+        return None
     # Palavra-chave dentro de frase curta (ex.: 'manda o currículo'); perguntas maiores vão para a IA
     if len(t.split()) <= 3 or (len(t.split()) <= 6 and "?" not in texto):
         for nome, gatilhos in ATALHOS.items():
-            if any(g in t for g in gatilhos if len(g) > 2):
+            if any(g in t for g in gatilhos if len(g) > 2 and g not in SO_EXATO):
                 return nome
     return None
 
@@ -125,12 +132,16 @@ Pergunta: "Ele tem experiência com React?"
 Resposta: "Tem, e é o que ele mais usa hoje: React com TypeScript na Uiara Amazon Xperience e todo o front do FinVise,
 finalista do hackathon Oracle (React 19, Tailwind, TanStack Query). Quer ver um projeto rodando? {conhecimento.PORTFOLIO}"
 
+Pergunta: "Ele sabe Kubernetes?"
+Resposta: "Isso não aparece nas informações que eu tenho sobre o Gabriel. Pode confirmar direto com ele no WhatsApp
+{conhecimento.TELEFONE_HUMANO}."
+
 Pergunta: "Qual a pretensão salarial?"
 Resposta: "Isso eu não tenho aqui, é um assunto que o Gabriel prefere tratar direto. Pode chamá-lo no WhatsApp
 {conhecimento.TELEFONE_HUMANO} ou me passar seu contato que eu repasso."
 
 Pergunta: "Sou a Ana, da Acme, temos vaga de dev pleno React/Node"
-Resposta: "Que bom, Ana! A vaga combina: React/TypeScript no dia a dia e Node/Express em projetos como o Doação Solidária.
+Resposta: "Que bom, Ana! A vaga combina: React/TypeScript no dia a dia na Uiara e Python/Flask no back-end do SisPar.
 Vou avisar o Gabriel agora; ele te responde pelo WhatsApp ou e-mail. Se quiser adiantar, o currículo está em {conhecimento.CURRICULO}"
 
 SAÍDA

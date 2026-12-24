@@ -2,8 +2,11 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, deploy/render]
   pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 1"  # toda segunda: os modelos da Groq mudam sem aviso
 
 jobs:
   testes:
@@ -17,3 +20,25 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: pytest -q
+
+  # Honestidade com modelos reais: pergunta por tecnologias fora do portfólio em cada
+  # modelo disponível e confere se o assistente admite que não tem a informação.
+  honestidade-modelos:
+    runs-on: ubuntu-latest
+    needs: testes
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Avaliação com a IA
+        run: |
+          if [ -z "$GROQ_API_KEY" ]; then
+            echo "::notice::Sem o secret GROQ_API_KEY: avaliação com modelos reais pulada."
+            exit 0
+          fi
+          pytest -q -m eval tests/eval
