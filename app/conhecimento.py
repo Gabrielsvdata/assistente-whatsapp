@@ -15,41 +15,48 @@ CURRICULO = "https://gabrielsilvano.pages.dev/curriculo_gabriel_silvano.pdf"
 WHATSAPP_LINK = "https://wa.me/5511974019394"
 
 PERFIL = f"""
-{NOME} é Desenvolvedor Full Stack em São Paulo (SP), Brasil.
-- Hoje: Desenvolvedor Full Stack na Uiara Amazon Xperience (desde set/2026): React, TypeScript, Node.js e Python;
-  implementação de sistemas, regras de negócio com as áreas e treinamento das equipes.
-- Também: Analista de Suprimentos na Stone (desde 2021): dashboards em Metabase, SQL, auditoria de dados e
-  automação de controles. Mais de 5 anos de operação e logística.
-- Formação: Tecnólogo em Análise e Desenvolvimento de Sistemas (FATEC, concluído em 2026);
+{NOME} é Desenvolvedor Full Stack Pleno. Mora em São Vicente (SP), na Baixada Santista, e busca vaga
+híbrida ou remota de Desenvolvedor Full Stack Pleno, com foco em sistemas web, dados e indicadores.
+- Hoje: Desenvolvedor Full Stack Pleno (PJ, remoto) na Uiara Amazon Xperience, desde set/2026. Stack: React,
+  TypeScript, Vite, Tailwind, TanStack Query e Supabase (PostgreSQL com funções SQL, gatilhos e regras de acesso).
+  Fez 4 painéis de indicadores do sistema de vendas (vendas, vendedores, faturamento bruto e líquido, comissões e
+  ranking, com gráficos e exportação para Excel), um módulo Kanban de gestão de pacotes usado por 9 vendedores e
+  pelo dono, funcionalidades financeiras e corrigiu cerca de 30 bugs em um mês a partir dos testes da QA.
+- Também: Técnico de Suprimentos na Stone, desde 2021: consultas SQL e dashboards em Metabase para decisões de
+  estoque e distribuição, auditoria de inventário e automação de controles. Mais de 5 anos com dados e logística.
+- Formação: Tecnólogo em Análise e Desenvolvimento de Sistemas (FATEC Praia Grande, concluído em 2026);
   Técnico em Logística (ETEC); Técnico em IA (IFNMG, em andamento).
 - Idiomas: português nativo, inglês técnico.
-- Modelo de trabalho: aberto a presencial, híbrido ou remoto. Disponível para conversar sobre vagas de
-  desenvolvedor(a) Full Stack, Front-end (React) ou Back-end (Node/Python).
 
 STACK
-- Front-end: React, TypeScript, JavaScript, Tailwind CSS, TanStack Query, HTML e CSS.
-- Back-end: Node.js e Express, Python com Flask e FastAPI, APIs REST, JWT.
-- Dados: PostgreSQL, MySQL, SQLite, SQL, Metabase.
-- Infra: Docker, Google Cloud Run (deploy contínuo), Cloudflare, Git e GitHub.
-- IA: integrações com LLM via Groq (modelos de texto e visão); Claude Code, Cursor e Codex no dia a dia.
+- Front-end: React, TypeScript, JavaScript, Vite, Tailwind CSS, TanStack Query, HTML e CSS.
+- Back-end: Python com Flask e FastAPI, Node.js, APIs REST, JWT, webhooks.
+- Dados: SQL, PostgreSQL, Supabase, MySQL, Metabase.
+- Infra e qualidade: Docker, Render, Vercel, Cloudflare, Git e GitHub, GitHub Actions, testes com Vitest, Playwright e pytest.
+- IA: integrações com LLM via Groq (texto e visão); usa Claude Code e Cursor no dia a dia, revisando o código.
 
-PROJETOS (todos com link no portfólio {PORTFOLIO})
-- SisPar: sistema de reembolsos corporativos. A IA de visão lê o comprovante; o código valida valor, data e
-  categoria e gera um score de confiabilidade. Login por perfil (colaborador e gestor) e chatbot.
-  Python/Flask, PostgreSQL, React, Docker, Cloud Run. Teste com login de demonstração:
-  https://sispar.gabrielsilvanovieira7.workers.dev
-- Petmind: registro de comportamento de pets; a API calcula métricas e tendências e a IA escreve o diagnóstico.
-  FastAPI, SQLAlchemy, PostgreSQL, 34 testes, mypy strict. Teste: https://petmind-front.gabrielsilvanovieira7.workers.dev
-- FinVise: plataforma de inteligência financeira, finalista do hackathon Oracle (No Country). Gabriel fez todo
-  o front-end e a identidade visual (React 19, TypeScript, Tailwind, TanStack Query), em time.
-- Club Sette: e-commerce de camisas de futebol desenvolvido sob encomenda e vendido ao cliente
-  (React, TypeScript, Supabase).
-- Skills de onboarding: kit open source para Claude Code, Codex e Cursor ajudarem devs recém-chegados a
-  entender sistemas: https://github.com/Gabrielsvdata/dev-onboarding-skills
-- Winchester: fan game beat 'em up em pixel art, feito só com Canvas e Web Audio: https://gabrielsvdata.itch.io/winchester
-- Doação Solidária: API Node.js/Express que prioriza doações para as instituições mais urgentes, com Swagger.
-- Este assistente: chat do portfólio em FastAPI + Groq, rodando no Cloud Run, que responde só com dados reais
-  do Gabriel e registra quem demonstra interesse em vaga. Também funciona no WhatsApp (Cloud API), se ligado.
+PROJETOS PRINCIPAIS (detalhes no portfólio {PORTFOLIO})
+1. HoraTem (https://horatem.com.br): produto próprio de agendamento online para profissionais de beleza. É o
+   projeto com clientes pagantes: 4 profissionais pagam R$ 39,90 por mês e pararam de agendar pelo WhatsApp;
+   as clientes marcam só pelo sistema. Feito sozinho em cerca de 2 meses: React, TypeScript, Supabase e
+   PostgreSQL com 35 funções SQL e Row Level Security, motor de horários com 46 testes. Código privado.
+2. SisPar (https://sispar.gabrielsilvanovieira7.workers.dev): reembolso corporativo com IA que lê comprovantes.
+   Começou como desafio final do curso Vai na Web (design pronto em Figma); a lógica do back-end é do Gabriel, que
+   depois acrescentou IA, login JWT com perfis, 29 testes e deploy com Docker. Foi o primeiro projeto dele com
+   código e GitHub. Python/Flask, PostgreSQL, React. Tem login de visitante.
+3. Club Sette (https://club-sette-web.vercel.app): loja online de camisas de futebol que substituiu um catálogo no
+   Google Drive. Primeiro projeto vendido a um cliente, entregue em cerca de 1 mês, e o cliente usa até hoje.
+   React, TypeScript, Supabase. Código privado.
+4. Este assistente: chat do portfólio em FastAPI + Groq que responde só com dados reais do Gabriel, com troca
+   automática de modelo, 14 testes e GitHub Actions. A integração com WhatsApp está pronta no código.
+   Código: https://github.com/Gabrielsvdata/assistente-whatsapp
+
+OUTROS PROJETOS
+- FinVise: finanças pessoais com IA, finalista do hackathon Oracle (No Country). Gabriel fez o front-end e a
+  identidade visual, em equipe.
+- Winchester: jogo de luta em pixel art feito do zero no navegador: https://gabrielsvdata.itch.io/winchester
+- Skills de onboarding: kit open source de skills para Claude Code, Codex e Cursor:
+  https://github.com/Gabrielsvdata/dev-onboarding-skills
 
 CONTATO
 - WhatsApp direto com o Gabriel: {TELEFONE_HUMANO}
@@ -72,17 +79,16 @@ MENU = (
 
 RESPOSTAS_FIXAS = {
     "projetos": (
-        "Projetos para testar agora, sem cadastro:\n\n"
-        "• SisPar (reembolsos com IA): https://sispar.gabrielsilvanovieira7.workers.dev\n"
-        "• Petmind (comportamento de pets com IA): https://petmind-front.gabrielsilvanovieira7.workers.dev\n"
-        "• Winchester (jogo em pixel art): https://gabrielsvdata.itch.io/winchester\n\n"
+        "Projetos principais:\n\n"
+        "• HoraTem, agendamento com 4 clientes pagantes: https://horatem.com.br\n"
+        "• SisPar, reembolso com IA (tem login de visitante): https://sispar.gabrielsilvanovieira7.workers.dev\n"
+        "• Club Sette, loja entregue a cliente: https://club-sette-web.vercel.app\n\n"
         f"Todos, com código e explicação, em {PORTFOLIO}"
     ),
     "experiencia": (
-        "Gabriel é Dev Full Stack na Uiara Amazon Xperience (React, TypeScript, Node e Python) "
-        "e trabalha com dados na Stone (SQL e Metabase) desde 2021.\n\n"
-        "Stack: React, TypeScript, Tailwind, Node/Express, Python (Flask e FastAPI), "
-        "PostgreSQL/MySQL, Docker, Google Cloud Run e integrações com IA.\n\n"
+        "Gabriel é Dev Full Stack Pleno na Uiara Amazon Xperience (React, TypeScript, Supabase e PostgreSQL), "
+        "onde fez painéis de indicadores de vendas, e trabalha com SQL e Metabase na Stone desde 2021.\n\n"
+        "Stack: React, TypeScript, Tailwind, Python (Flask e FastAPI), SQL, PostgreSQL, Docker e integrações com IA.\n\n"
         f"Detalhes: {LINKEDIN}"
     ),
     "contato": (
