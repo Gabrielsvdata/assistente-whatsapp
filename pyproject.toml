@@ -7,5 +7,6 @@ select = ["E", "F", "I", "W", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 markers = ["eval: chama a IA de verdade (precisa de GROQ_API_KEY)"]
 addopts = "-m 'not eval'"
